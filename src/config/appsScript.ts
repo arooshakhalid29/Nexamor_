@@ -7,4 +7,4 @@
  */
 export const APPS_SCRIPT_URL: string =
   import.meta.env.VITE_APPS_SCRIPT_URL ||
-  'https://script.google.com/macros/s/AKfycbx4vX6PJKNn2k649cZLqnrdtDR0MYVUsuVJoCQEO0oRWb-v9foY-6npTQb5LltUFJw/exec';
+  'https://script.google.com/macros/s/AKfycbwMsfRNMY_Tr4KFm8oayPjucC2E5MoWa_6yrMNwO72CZJ_6trWz6qXJmBH0iFmISpg/exec';

@@ -456,7 +456,7 @@ export default function BookCallEmbed() {
     const endpoint = APPS_SCRIPT_URL.trim();
     if (!endpoint) {
       setBookingError(
-        'Booking endpoint is not configured yet. Add your Google Apps Script Web App URL in src/config/appsScript.ts or email nexamor1@gmail.com.'
+        'Booking endpoint is not configured yet. Add your Google Apps Script Web App URL in src/config/appsScript.ts or email nexamorau@gmail.com.'
       );
       return;
     }
@@ -506,7 +506,7 @@ export default function BookCallEmbed() {
       });
     } catch {
       setBookingError(
-        'Network error while confirming your booking. Please try again or email nexamor1@gmail.com.'
+        'Network error while confirming your booking. Please try again or email nexamorau@gmail.com.'
       );
     } finally {
       setIsBooking(false);

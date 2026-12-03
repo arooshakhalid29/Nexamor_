@@ -21,7 +21,7 @@ const PRIVACY_SECTIONS = [
   },
   {
     heading: '4. Questions or removal requests',
-    body: 'You can ask to view, update, or delete any personal details we hold at any time by emailing nexamor1@gmail.com or calling 0435 758 455.',
+    body: 'You can ask to view, update, or delete any personal details we hold at any time by emailing nexamorau@gmail.com or calling 0435 758 455.',
   },
 ];
 

@@ -206,7 +206,7 @@ export default function Start() {
     const endpoint = APPS_SCRIPT_URL.trim();
     if (!endpoint) {
       setBriefError(
-        'Something went wrong. Email nexamor1@gmail.com or call 0435 758 455.'
+        'Something went wrong. Email nexamorau@gmail.com or call 0435 758 455.'
       );
       return;
     }
@@ -234,7 +234,7 @@ export default function Start() {
       if (!res.ok || !data?.ok) {
         setBriefError(
           data?.error ||
-            'Something went wrong. Email nexamor1@gmail.com or call 0435 758 455.'
+            'Something went wrong. Email nexamorau@gmail.com or call 0435 758 455.'
         );
         return;
       }
@@ -242,7 +242,7 @@ export default function Start() {
       setSubmitted(true);
     } catch {
       setBriefError(
-        'Something went wrong. Email nexamor1@gmail.com or call 0435 758 455.'
+        'Something went wrong. Email nexamorau@gmail.com or call 0435 758 455.'
       );
     } finally {
       setIsSubmittingBrief(false);
@@ -464,10 +464,10 @@ export default function Start() {
                   <p className="eyebrow">EMAIL</p>
                   <p className="mt-1.5 text-sm text-text">
                     <a
-                      href="mailto:nexamor1@gmail.com"
+                      href="mailto:nexamorau@gmail.com"
                       className="link-underline font-medium text-text hover:text-accent"
                     >
-                      nexamor1@gmail.com
+                      nexamorau@gmail.com
                     </a>
                   </p>
                 </div>
@@ -493,10 +493,10 @@ export default function Start() {
                     <p className="text-sm leading-relaxed text-muted sm:text-base">
                       Need to add anything urgently? Email{' '}
                       <a
-                        href="mailto:nexamor1@gmail.com"
+                        href="mailto:nexamorau@gmail.com"
                         className="link-underline font-medium text-text hover:text-accent"
                       >
-                        nexamor1@gmail.com
+                        nexamorau@gmail.com
                       </a>{' '}
                       or call{' '}
                       <a
@@ -691,10 +691,10 @@ export default function Start() {
                       <p className="mt-3 text-xs text-muted sm:text-[13px]">
                         Same-day reply, usually within 90 minutes. Or email{' '}
                         <a
-                          href="mailto:nexamor1@gmail.com"
+                          href="mailto:nexamorau@gmail.com"
                           className="link-underline font-medium text-text hover:text-accent"
                         >
-                          nexamor1@gmail.com
+                          nexamorau@gmail.com
                         </a>
                         .
                       </p>

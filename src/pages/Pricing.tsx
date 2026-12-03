@@ -467,7 +467,7 @@ export default function Pricing() {
           url: origin,
           logo: ogImageUrl,
           telephone: '+61435758455',
-          email: 'nexamor1@gmail.com',
+          email: 'nexamorau@gmail.com',
           founder: {
             '@type': 'Person',
             name: 'Danesh',

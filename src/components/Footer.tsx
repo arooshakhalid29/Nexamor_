@@ -45,10 +45,10 @@ export default function Footer() {
                 <p className="eyebrow">EMAIL</p>
                 <p className="mt-1.5 text-sm text-text">
                   <a
-                    href="mailto:nexamor1@gmail.com"
+                    href="mailto:nexamorau@gmail.com"
                     className="link-underline text-text hover:text-accent"
                   >
-                    nexamor1@gmail.com
+                    nexamorau@gmail.com
                   </a>
                 </p>
               </div>

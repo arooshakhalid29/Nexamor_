@@ -13,10 +13,10 @@
 
 var CONFIG = {
   // Both addresses receive every booking notification and project brief
-  RECIPIENTS: ['arooshakhalid6@gmail.com', 'nexamor1@gmail.com'],
+  RECIPIENTS: ['arooshakhalid6@gmail.com', 'nexamorau@gmail.com'],
 
   // Email address used as reply-to on visitor confirmation emails
-  PUBLIC_REPLY_EMAIL: 'nexamor1@gmail.com',
+  PUBLIC_REPLY_EMAIL: 'nexamorau@gmail.com',
 
   // Business timezone used to store bookings and define working hours.
   // Use 'Australia/Sydney' for Sydney/Melbourne time (AEST/AEDT),
@@ -283,7 +283,7 @@ function handleBookCall(payload) {
       '',
       'Talk soon,',
       'Danesh',
-      'Nexamor · nexamor1@gmail.com · 0435 758 455',
+      'Nexamor · nexamorau@gmail.com · 0435 758 455',
     ]
       .filter(function (line) {
         return line !== '';
@@ -338,7 +338,7 @@ function handleBookCall(payload) {
     notifyBookingError(err, payload);
     return jsonResponse({
       ok: false,
-      error: 'Something went wrong while booking your call. Please try again or email nexamor1@gmail.com.',
+      error: 'Something went wrong while booking your call. Please try again or email nexamorau@gmail.com.',
     });
   } finally {
     try {
@@ -407,7 +407,7 @@ function handleProjectBrief(payload) {
     Logger.log('handleProjectBrief error: ' + (err && err.stack ? err.stack : err));
     return jsonResponse({
       ok: false,
-      error: 'Something went wrong. Email nexamor1@gmail.com or call 0435 758 455.',
+      error: 'Something went wrong. Email nexamorau@gmail.com or call 0435 758 455.',
     });
   }
 }

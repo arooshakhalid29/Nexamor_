@@ -299,7 +299,7 @@ export default function About() {
           url: origin,
           logo: ogImageUrl,
           telephone: '+61435758455',
-          email: 'nexamor1@gmail.com',
+          email: 'nexamorau@gmail.com',
           address: {
             '@type': 'PostalAddress',
             addressCountry: 'AU',
