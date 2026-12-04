@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { useEffect, useState, type MouseEvent } from 'react';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 
@@ -14,6 +14,20 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
+
+  const handleGetInTouchClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    setMobileMenuOpen(false);
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+      return;
+    }
+    event.preventDefault();
+    if (location.pathname === '/start') {
+      window.dispatchEvent(new CustomEvent('nexamor:open-brief'));
+      return;
+    }
+    navigate('/start#brief', { state: { triggerBriefFlow: Date.now() } });
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -94,8 +108,8 @@ export default function Navbar() {
           <div className="flex items-center gap-2.5 shrink-0">
             <div className="group relative">
               <Link
-                to="/start"
-                onClick={() => setMobileMenuOpen(false)}
+                to="/start#brief"
+                onClick={handleGetInTouchClick}
                 aria-describedby="header-contact-tooltip"
                 className="inline-flex min-h-[44px] min-[900px]:min-h-0 items-center justify-center rounded-button bg-btn-primary-bg px-4 min-[900px]:px-5 min-[900px]:py-2.5 text-[14px] font-medium text-btn-primary-text whitespace-nowrap shrink-0 hover:opacity-90"
               >
@@ -167,8 +181,8 @@ export default function Navbar() {
               className="pt-6 border-t border-border"
             >
               <Link
-                to="/start"
-                onClick={() => setMobileMenuOpen(false)}
+                to="/start#brief"
+                onClick={handleGetInTouchClick}
                 className="block w-full rounded-button bg-btn-primary-bg px-6 py-4 text-center text-base font-medium text-btn-primary-text hover:opacity-90"
               >
                 Get in touch

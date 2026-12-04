@@ -1,4 +1,5 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
+import { useLocation, useNavigationType } from 'react-router-dom';
 import {
   AlertCircle,
   ArrowDown,
@@ -11,8 +12,13 @@ import {
   Loader2,
   Phone,
 } from 'lucide-react';
-import { getStickyHeaderOffset } from '../utils/scrollToContact';
+import {
+  focusBriefNameAfterScroll,
+  getDocumentTop,
+  getStickyHeaderOffset,
+} from '../utils/scrollToContact';
 import BookCallEmbed from '../components/BookCallEmbed';
+import BriefReplyToast from '../components/BriefReplyToast';
 import { APPS_SCRIPT_URL } from '../config/appsScript';
 
 const WEBSITE_OPTIONS = [
@@ -86,6 +92,8 @@ function scrollToSectionById(sectionId: string) {
 }
 
 export default function Start() {
+  const location = useLocation();
+  const navigationType = useNavigationType();
   const [name, setName] = useState('');
   const [businessName, setBusinessName] = useState('');
   const [email, setEmail] = useState('');
@@ -97,6 +105,90 @@ export default function Start() {
   const [briefError, setBriefError] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  const [briefToastOpen, setBriefToastOpen] = useState(false);
+  const [briefToastKey, setBriefToastKey] = useState(0);
+
+  const focusCleanupRef = useRef<(() => void) | null>(null);
+  const handledTriggerRef = useRef<number | null>(null);
+
+  const closeBriefToast = useCallback(() => {
+    setBriefToastOpen(false);
+  }, []);
+
+  const triggerBriefFlow = useCallback(() => {
+    if (typeof document === 'undefined') return;
+    const target = document.getElementById('brief');
+    if (!target) return;
+
+    const offset = getStickyHeaderOffset();
+    const top = Math.max(0, getDocumentTop(target) - offset);
+    const prefersReducedMotion = Boolean(
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    );
+
+    if (window.location.hash !== '#brief') {
+      window.history.replaceState(
+        window.history.state,
+        '',
+        `${window.location.pathname}${window.location.search}#brief`
+      );
+    }
+
+    setBriefToastKey((prev) => prev + 1);
+    setBriefToastOpen(true);
+
+    window.scrollTo({
+      top,
+      left: 0,
+      behavior: prefersReducedMotion ? 'instant' : 'smooth',
+    });
+
+    if (focusCleanupRef.current) {
+      focusCleanupRef.current();
+    }
+    focusCleanupRef.current = focusBriefNameAfterScroll(top, prefersReducedMotion);
+  }, []);
+
+  useEffect(() => {
+    const handleOpenBrief = () => {
+      triggerBriefFlow();
+    };
+    window.addEventListener('nexamor:open-brief', handleOpenBrief);
+    return () => {
+      window.removeEventListener('nexamor:open-brief', handleOpenBrief);
+      if (focusCleanupRef.current) {
+        focusCleanupRef.current();
+        focusCleanupRef.current = null;
+      }
+    };
+  }, [triggerBriefFlow]);
+
+  useEffect(() => {
+    if (navigationType === 'POP') return;
+    const state = location.state as { triggerBriefFlow?: number } | null;
+    const triggerId = state?.triggerBriefFlow;
+    if (!triggerId || handledTriggerRef.current === triggerId) return;
+    handledTriggerRef.current = triggerId;
+
+    const rafId = window.requestAnimationFrame(() => {
+      const target = document.getElementById('brief');
+      if (!target) return;
+      const top = Math.max(0, getDocumentTop(target) - getStickyHeaderOffset());
+      const prefersReducedMotion = Boolean(
+        window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+      );
+
+      setBriefToastKey((prev) => prev + 1);
+      setBriefToastOpen(true);
+
+      if (focusCleanupRef.current) {
+        focusCleanupRef.current();
+      }
+      focusCleanupRef.current = focusBriefNameAfterScroll(top, prefersReducedMotion);
+    });
+
+    return () => window.cancelAnimationFrame(rafId);
+  }, [location.state, navigationType]);
 
   useEffect(() => {
     const prevTitle = document.title;
@@ -357,7 +449,7 @@ export default function Start() {
                     </div>
                     <button
                       type="button"
-                      onClick={() => scrollToSectionById('brief')}
+                      onClick={triggerBriefFlow}
                       className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-[8px] bg-btn-primary-bg px-4 py-2.5 text-xs font-semibold text-btn-primary-text transition-opacity hover:opacity-90 cursor-pointer sm:text-sm"
                     >
                       <span>Open the brief</span>
@@ -832,6 +924,12 @@ export default function Start() {
           </div>
         </div>
       </section>
+
+      <BriefReplyToast
+        open={briefToastOpen}
+        onClose={closeBriefToast}
+        resetKey={briefToastKey}
+      />
     </div>
   );
 }

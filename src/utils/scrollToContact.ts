@@ -46,3 +46,67 @@ export function scrollToContactSection(): boolean {
   focusContactHeading();
   return true;
 }
+
+export function getDocumentTop(element: HTMLElement): number {
+  let top = 0;
+  let current: HTMLElement | null = element;
+  while (current) {
+    top += current.offsetTop;
+    current = current.offsetParent as HTMLElement | null;
+  }
+  return top;
+}
+
+export function focusBriefNameAfterScroll(
+  targetTop: number,
+  instant: boolean
+): () => void {
+  if (typeof window === 'undefined' || typeof document === 'undefined') {
+    return () => {};
+  }
+
+  const focusField = () => {
+    const input = document.getElementById('brief-name') as HTMLInputElement | null;
+    if (input) {
+      input.focus({ preventScroll: true });
+    }
+  };
+
+  if (instant || Math.abs(window.scrollY - targetTop) < 2) {
+    const rafId = window.requestAnimationFrame(focusField);
+    return () => window.cancelAnimationFrame(rafId);
+  }
+
+  let done = false;
+  let idleTimer: number | undefined;
+  let maxTimer: number | undefined;
+
+  const finish = () => {
+    if (done) return;
+    done = true;
+    window.removeEventListener('scroll', onScroll);
+    window.removeEventListener('scrollend', finish);
+    if (idleTimer !== undefined) window.clearTimeout(idleTimer);
+    if (maxTimer !== undefined) window.clearTimeout(maxTimer);
+    focusField();
+  };
+
+  const onScroll = () => {
+    if (idleTimer !== undefined) window.clearTimeout(idleTimer);
+    idleTimer = window.setTimeout(finish, 120);
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('scrollend', finish, { once: true });
+  idleTimer = window.setTimeout(finish, 180);
+  maxTimer = window.setTimeout(finish, 1100);
+
+  return () => {
+    done = true;
+    window.removeEventListener('scroll', onScroll);
+    window.removeEventListener('scrollend', finish);
+    if (idleTimer !== undefined) window.clearTimeout(idleTimer);
+    if (maxTimer !== undefined) window.clearTimeout(maxTimer);
+  };
+}
+
