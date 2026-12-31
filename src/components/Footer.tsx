@@ -10,6 +10,7 @@ const SERVICE_LINKS = [
   { label: 'Care plans', to: '/pricing#care-plans' },
   { label: 'AI Automation', to: '/ai' },
   { label: 'Apps', to: '/apps' },
+  { label: 'Perth website design', to: '/affordable-website-design-perth' },
 ];
 
 export default function Footer() {

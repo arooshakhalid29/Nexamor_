@@ -8,6 +8,7 @@ import Ai from './pages/Ai';
 import Apps from './pages/Apps';
 import About from './pages/About';
 import Start from './pages/Start';
+import AffordableWebsiteDesignPerth from './pages/AffordableWebsiteDesignPerth';
 import Legal from './pages/Legal';
 import ScrollToTop from './components/ScrollToTop';
 
@@ -25,6 +26,10 @@ export default function App() {
             <Route path="/apps" element={<Apps />} />
             <Route path="/about" element={<About />} />
             <Route path="/start" element={<Start />} />
+            <Route
+              path="/affordable-website-design-perth"
+              element={<AffordableWebsiteDesignPerth />}
+            />
             <Route
               path="/privacy"
               element={

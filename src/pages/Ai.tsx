@@ -4,26 +4,26 @@ import {
   ArrowRight,
   Check,
   ChevronDown,
-  ClipboardCheck,
   Phone,
-  PhoneIncoming,
-  PhoneOutgoing,
   ShieldCheck,
-  type LucideIcon,
 } from 'lucide-react';
 import RevealOnScroll from '../components/RevealOnScroll';
 import FinalCtaSection from '../components/FinalCtaSection';
 
 interface FeatureBlock {
-  icon: LucideIcon;
+  number: string;
   title: string;
   description: string;
   bullets: string[];
+  imageSrc: string;
+  imageWidth: number;
+  imageHeight: number;
+  imageAlt: string;
 }
 
 const FEATURE_BLOCKS: FeatureBlock[] = [
   {
-    icon: PhoneIncoming,
+    number: '01',
     title: 'Inbound calls',
     description: 'Every caller gets a calm, helpful answer — day, night, or while you are on a job.',
     bullets: [
@@ -33,9 +33,14 @@ const FEATURE_BLOCKS: FeatureBlock[] = [
       'Texts you a summary',
       'Passes urgent calls to your phone',
     ],
+    imageSrc: '/assets/aistudio/Gemini_Generated_Image_91afc4d79af367cd__3__4fdeb0b6.jpeg',
+    imageWidth: 960,
+    imageHeight: 720,
+    imageAlt:
+      'Illustration of a tradesperson working on pipes while a smartphone on the workbench answers an incoming call and books an appointment',
   },
   {
-    icon: PhoneOutgoing,
+    number: '02',
     title: 'Outbound calls',
     description: 'Fast follow-up when a new lead arrives, so quotes do not go cold.',
     bullets: [
@@ -45,9 +50,14 @@ const FEATURE_BLOCKS: FeatureBlock[] = [
       'Reactivates past customers',
       'Review requests',
     ],
+    imageSrc: '/assets/aistudio/Gemini_Generated_Image__20__6c2c0136.jpeg',
+    imageWidth: 960,
+    imageHeight: 720,
+    imageAlt:
+      'Illustration of a business owner relaxing with coffee beside a smartphone handling outbound calls, follow-up messages, calendar reminders and review requests',
   },
   {
-    icon: ClipboardCheck,
+    number: '03',
     title: 'Less admin',
     description: 'Clean background automations that clear repetitive typing after every job.',
     bullets: [
@@ -57,6 +67,11 @@ const FEATURE_BLOCKS: FeatureBlock[] = [
       'Booking confirmations',
       'Plain-English weekly report',
     ],
+    imageSrc: '/assets/aistudio/Gemini_Generated_Image_91afc4d79af367cd__1__f39c7621.jpeg',
+    imageWidth: 960,
+    imageHeight: 720,
+    imageAlt:
+      'Illustration of a business owner relaxing with coffee at a desk while quotes, invoices, emails and folders are sorted automatically',
   },
 ];
 
@@ -544,40 +559,63 @@ export default function Ai() {
               </h2>
             </div>
 
-            <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3 lg:items-stretch">
-              {FEATURE_BLOCKS.map((block) => {
-                const Icon = block.icon;
+            <div className="mt-16 sm:mt-20 space-y-20 sm:space-y-24 lg:space-y-28">
+              {FEATURE_BLOCKS.map((block, index) => {
+                const textOnLeftDesktop = index % 2 === 0;
                 return (
                   <div
                     key={block.title}
-                    className="plan-card flex h-full flex-col rounded-card border border-border bg-surface p-7 sm:p-8 shadow-card"
+                    className="grid grid-cols-1 items-center gap-10 sm:gap-12 lg:grid-cols-2 lg:gap-16"
                   >
-                    <Icon
-                      aria-hidden="true"
-                      strokeWidth={1.75}
-                      className="h-5 w-5 text-accent"
-                    />
-                    <h3 className="mt-5 font-display text-xl font-bold tracking-[-0.02em] text-text">
-                      {block.title}
-                    </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-muted">
-                      {block.description}
-                    </p>
+                    {/* Text: always first on mobile; alternates left/right on desktop */}
+                    <div
+                      className={`order-1 ${textOnLeftDesktop ? 'lg:order-1' : 'lg:order-2'}`}
+                    >
+                      <p className="eyebrow">
+                        {block.number} · {block.title}
+                      </p>
+                      <h3
+                        className="mt-4 font-display text-3xl font-bold tracking-[-0.025em] leading-[1.12] text-text sm:text-4xl lg:text-[2.5rem]"
+                        style={{ textWrap: 'balance' }}
+                      >
+                        {block.title}
+                      </h3>
+                      <p className="mt-5 text-base leading-relaxed text-muted">
+                        {block.description}
+                      </p>
 
-                    <div aria-hidden="true" className="my-6 h-px w-full bg-border" />
+                      <ul className="mt-7 space-y-3.5 text-sm leading-relaxed sm:text-base">
+                        {block.bullets.map((bullet) => (
+                          <li key={bullet} className="flex items-start gap-3">
+                            <Check
+                              aria-hidden="true"
+                              className="mt-1 h-4 w-4 shrink-0 text-accent"
+                            />
+                            <span className="text-text">{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
 
-                    <ul className="space-y-3 text-sm leading-relaxed text-text">
-                      {block.bullets.map((bullet) => (
-                        <li key={bullet} className="flex items-start gap-2.5">
-                          <Check
-                            aria-hidden="true"
-                            strokeWidth={1.75}
-                            className="mt-1 h-4 w-4 shrink-0 text-accent"
-                          />
-                          <span>{bullet}</span>
-                        </li>
-                      ))}
-                    </ul>
+                    {/* Illustration: always below text on mobile; alternates right/left on desktop */}
+                    <div
+                      className={`order-2 flex justify-center ${
+                        textOnLeftDesktop ? 'lg:order-2' : 'lg:order-1'
+                      }`}
+                    >
+                      <div className="flex aspect-[4/3] w-full max-w-[460px] items-center justify-center">
+                        <img
+                          src={block.imageSrc}
+                          alt={block.imageAlt}
+                          width={block.imageWidth}
+                          height={block.imageHeight}
+                          loading="lazy"
+                          decoding="async"
+                          referrerPolicy="no-referrer"
+                          className="block h-full w-full object-contain mix-blend-multiply"
+                        />
+                      </div>
+                    </div>
                   </div>
                 );
               })}

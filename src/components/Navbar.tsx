@@ -5,6 +5,7 @@ import { Menu, X } from 'lucide-react';
 
 const NAV_ITEMS = [
   { label: 'Home', to: '/' },
+  { label: 'Website Design', to: '/affordable-website-design-perth' },
   { label: 'Pricing', to: '/pricing' },
   { label: 'Growth', to: '/growth' },
   { label: 'AI', to: '/ai' },
@@ -78,7 +79,7 @@ export default function Navbar() {
           {/* Center: Desktop navigation links */}
           <nav
             aria-label="Primary navigation"
-            className="hidden min-[900px]:flex items-center gap-8"
+            className="hidden min-[900px]:flex items-center gap-5 lg:gap-8"
           >
             {NAV_ITEMS.map((item) => (
               <NavLink

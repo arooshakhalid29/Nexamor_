@@ -3,63 +3,90 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
-  CalendarCheck,
   Check,
   ChevronDown,
-  Cpu,
   Layers,
-  Lock,
-  ShoppingBag,
   Smartphone,
-  Users,
-  Wrench,
-  type LucideIcon,
 } from 'lucide-react';
 import RevealOnScroll from '../components/RevealOnScroll';
 import FinalCtaSection from '../components/FinalCtaSection';
 
 interface AppCategory {
-  icon: LucideIcon;
+  number: string;
   title: string;
   description: string;
+  imageSrc: string;
+  imageWidth: number;
+  imageHeight: number;
+  imageAlt: string;
 }
 
 const WHAT_WE_BUILD: AppCategory[] = [
   {
-    icon: CalendarCheck,
+    number: '01',
     title: 'Booking and customer apps',
     description:
       'Let regulars book appointments, manage schedules, and get reminders straight from their phone.',
+    imageSrc: '/assets/aistudio/Gemini_Generated_Image_e4a87842962a22f0__3__6e37845d.jpeg',
+    imageWidth: 960,
+    imageHeight: 960,
+    imageAlt:
+      'Illustration of a customer tapping a date and time slot on a smartphone booking calendar with notification alerts',
   },
   {
-    icon: Users,
+    number: '02',
     title: 'Team and field apps',
     description:
       'Job sheets, checklists, photos, and sign-offs for crews working on site or on the road.',
+    imageSrc: '/assets/aistudio/Gemini_Generated_Image_e4a87842962a22f0__2__4e0b1ff7.jpeg',
+    imageWidth: 960,
+    imageHeight: 960,
+    imageAlt:
+      'Illustration of a field worker holding a rugged tablet displaying a job checklist, camera option, location pin and sign-off signature',
   },
   {
-    icon: Lock,
+    number: '03',
     title: 'Client portals',
     description:
       'A private login where clients track progress, download files, and approve work cleanly.',
+    imageSrc: '/assets/aistudio/Gemini_Generated_Image_e4a87842962a22f0__1__b2d98027.jpeg',
+    imageWidth: 960,
+    imageHeight: 960,
+    imageAlt:
+      'Illustration of a person using a password-protected client portal to track project progress and download files',
   },
   {
-    icon: ShoppingBag,
+    number: '04',
     title: 'Store and ordering apps',
     description:
       'Fast repeat ordering, saved carts, and push alerts for shops, wholesalers, and hospitality.',
+    imageSrc: '/assets/aistudio/Gemini_Generated_Image_e4a87842962a22f0_65b50ae2.jpeg',
+    imageWidth: 960,
+    imageHeight: 960,
+    imageAlt:
+      'Illustration of a person tapping a smartphone ordering app with a shopping cart, repeat order arrows and delivery boxes',
   },
   {
-    icon: Wrench,
+    number: '05',
     title: 'Internal tools',
     description:
       'Custom workflows that replace messy spreadsheets, paper forms, and double-handling.',
+    imageSrc: '/assets/aistudio/Gemini_Generated_Image_91afc4d79af367cd_8f5b3088.jpeg',
+    imageWidth: 960,
+    imageHeight: 720,
+    imageAlt:
+      'Illustration of a person replacing a tall stack of paper binders and folders with a clean dashboard on a tablet',
   },
   {
-    icon: Cpu,
+    number: '06',
     title: 'AI-powered apps',
     description:
       'Built-in voice, chat, intake triage, or smart summaries connected directly to your tools.',
+    imageSrc: '/assets/aistudio/Gemini_Generated_Image_91afc4d79af367cd__2__3ba74d9e.jpeg',
+    imageWidth: 960,
+    imageHeight: 720,
+    imageAlt:
+      'Illustration of a smartphone app connecting voice waveforms, calls, messages and notifications through an AI hub',
   },
 ];
 
@@ -585,25 +612,51 @@ export default function Apps() {
               </h2>
             </div>
 
-            <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {WHAT_WE_BUILD.map((card) => {
-                const Icon = card.icon;
+            <div className="mt-16 sm:mt-20 space-y-20 sm:space-y-24 lg:space-y-28">
+              {WHAT_WE_BUILD.map((card, index) => {
+                const textOnLeftDesktop = index % 2 === 0;
                 return (
                   <div
                     key={card.title}
-                    className="plan-card flex flex-col rounded-card border border-border bg-surface p-7 shadow-card"
+                    className="grid grid-cols-1 items-center gap-10 sm:gap-12 lg:grid-cols-2 lg:gap-16"
                   >
-                    <Icon
-                      aria-hidden="true"
-                      strokeWidth={1.75}
-                      className="h-5 w-5 text-accent"
-                    />
-                    <h3 className="mt-5 font-display text-lg font-bold tracking-[-0.02em] text-text">
-                      {card.title}
-                    </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-muted">
-                      {card.description}
-                    </p>
+                    {/* Text: always first on mobile; alternates left/right on desktop */}
+                    <div
+                      className={`order-1 ${textOnLeftDesktop ? 'lg:order-1' : 'lg:order-2'}`}
+                    >
+                      <p className="eyebrow">
+                        {card.number} · {card.title}
+                      </p>
+                      <h3
+                        className="mt-4 font-display text-3xl font-bold tracking-[-0.025em] leading-[1.12] text-text sm:text-4xl lg:text-[2.5rem]"
+                        style={{ textWrap: 'balance' }}
+                      >
+                        {card.title}
+                      </h3>
+                      <p className="mt-5 text-base leading-relaxed text-muted">
+                        {card.description}
+                      </p>
+                    </div>
+
+                    {/* Illustration: always below text on mobile; alternates right/left on desktop */}
+                    <div
+                      className={`order-2 flex justify-center ${
+                        textOnLeftDesktop ? 'lg:order-2' : 'lg:order-1'
+                      }`}
+                    >
+                      <div className="flex aspect-[4/3] w-full max-w-[460px] items-center justify-center">
+                        <img
+                          src={card.imageSrc}
+                          alt={card.imageAlt}
+                          width={card.imageWidth}
+                          height={card.imageHeight}
+                          loading="lazy"
+                          decoding="async"
+                          referrerPolicy="no-referrer"
+                          className="block h-full w-full object-contain mix-blend-multiply"
+                        />
+                      </div>
+                    </div>
                   </div>
                 );
               })}
