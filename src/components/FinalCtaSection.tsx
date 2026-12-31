@@ -2,11 +2,21 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Phone } from 'lucide-react';
 import RevealOnScroll from './RevealOnScroll';
 
-interface FinalCtaSectionProps {
-  sectionBg?: 'bg-bg' | 'bg-surface-alt';
+interface CrossLink {
+  prefix?: string;
+  label: string;
+  to: string;
 }
 
-export default function FinalCtaSection({ sectionBg = 'bg-bg' }: FinalCtaSectionProps) {
+interface FinalCtaSectionProps {
+  sectionBg?: 'bg-bg' | 'bg-surface-alt';
+  crossLinks?: CrossLink[];
+}
+
+export default function FinalCtaSection({
+  sectionBg = 'bg-bg',
+  crossLinks,
+}: FinalCtaSectionProps) {
   return (
     <section
       id="contact"
@@ -32,6 +42,21 @@ export default function FinalCtaSection({ sectionBg = 'bg-bg' }: FinalCtaSection
                   minutes. Prefer to talk first? Book a free 30-minute call or just give us a
                   ring.
                 </p>
+                {crossLinks && crossLinks.length > 0 && (
+                  <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted">
+                    {crossLinks.map((item) => (
+                      <span key={item.to + item.label}>
+                        {item.prefix ? `${item.prefix} ` : null}
+                        <Link
+                          to={item.to}
+                          className="link-underline font-medium text-text hover:text-accent"
+                        >
+                          {item.label}
+                        </Link>
+                      </span>
+                    ))}
+                  </p>
+                )}
               </div>
 
               {/* Right side: three buttons */}

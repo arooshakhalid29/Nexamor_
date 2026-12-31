@@ -8,6 +8,8 @@ const SERVICE_LINKS = [
   { label: 'Online store', to: '/pricing#extras' },
   { label: 'Logo design', to: '/pricing#extras' },
   { label: 'Care plans', to: '/pricing#care-plans' },
+  { label: 'AI Automation', to: '/ai' },
+  { label: 'Apps', to: '/apps' },
 ];
 
 export default function Footer() {

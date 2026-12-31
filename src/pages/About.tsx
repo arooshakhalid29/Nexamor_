@@ -313,7 +313,7 @@ export default function About() {
           '@id': `${canonicalUrl}#founder`,
           name: 'Danesh',
           jobTitle: 'Founder',
-          email: 'daneshinaus@gmail.com',
+          email: 'nexamorau@gmail.com',
           telephone: '+61435758455',
           worksFor: { '@id': `${origin}/#organization` },
         },
@@ -483,10 +483,10 @@ export default function About() {
                     <p className="eyebrow">EMAIL</p>
                     <p className="mt-1.5 text-sm font-medium text-text">
                       <a
-                        href="mailto:daneshinaus@gmail.com"
+                        href="mailto:nexamorau@gmail.com"
                         className="transition-colors hover:text-accent underline decoration-border underline-offset-4 hover:decoration-accent"
                       >
-                        daneshinaus@gmail.com
+                        nexamorau@gmail.com
                       </a>
                     </p>
                   </div>

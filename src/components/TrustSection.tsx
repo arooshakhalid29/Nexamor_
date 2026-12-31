@@ -14,9 +14,9 @@ const STATS = [
     description: 'GST included. No surprise invoices or hidden extras.',
   },
   {
-    value: '<1s',
-    label: 'Loads fast on phones',
-    description: 'Built mobile-first so visitors stay instead of leaving.',
+    value: 'Loads fast on phones',
+    label: 'Built mobile-first',
+    description: 'Optimised for phones so visitors stay instead of leaving.',
   },
   {
     value: '100%',
@@ -62,8 +62,16 @@ export default function TrustSection({ onBookCall }: TrustSectionProps) {
                     : 'lg:px-8'
               } ${idx % 2 === 1 ? 'sm:pl-8 lg:pl-8' : 'sm:pr-8'}`}
             >
-              <div className="font-display text-4xl sm:text-[2.75rem] font-extrabold tracking-[-0.04em] leading-none tabular-nums text-text">
-                {stat.value}
+              <div className="lg:min-h-[3.75rem] flex items-end">
+                <div
+                  className={`font-display font-extrabold tracking-[-0.04em] tabular-nums text-text ${
+                    stat.value.length > 10
+                      ? 'text-2xl sm:text-[1.75rem] leading-[1.12]'
+                      : 'text-4xl sm:text-[2.75rem] leading-none'
+                  }`}
+                >
+                  {stat.value}
+                </div>
               </div>
               <div
                 aria-hidden="true"

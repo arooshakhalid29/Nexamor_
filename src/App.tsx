@@ -4,6 +4,8 @@ import Layout from './components/Layout';
 import Home from './pages/Home';
 import Pricing from './pages/Pricing';
 import Growth from './pages/Growth';
+import Ai from './pages/Ai';
+import Apps from './pages/Apps';
 import About from './pages/About';
 import Start from './pages/Start';
 import Legal from './pages/Legal';
@@ -19,6 +21,8 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/pricing" element={<Pricing />} />
             <Route path="/growth" element={<Growth />} />
+            <Route path="/ai" element={<Ai />} />
+            <Route path="/apps" element={<Apps />} />
             <Route path="/about" element={<About />} />
             <Route path="/start" element={<Start />} />
             <Route

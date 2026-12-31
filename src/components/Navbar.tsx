@@ -7,6 +7,8 @@ const NAV_ITEMS = [
   { label: 'Home', to: '/' },
   { label: 'Pricing', to: '/pricing' },
   { label: 'Growth', to: '/growth' },
+  { label: 'AI', to: '/ai' },
+  { label: 'Apps', to: '/apps' },
   { label: 'About', to: '/about' },
 ];
 

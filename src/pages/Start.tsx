@@ -24,8 +24,8 @@ import { APPS_SCRIPT_URL } from '../config/appsScript';
 const WEBSITE_OPTIONS = [
   'Not sure yet, help me pick',
   'Starter website $500',
-  'Growth website from $700',
-  'Online store from $1,500',
+  'Showcase website from $700',
+  'Online store from $700',
   'Growth Pro $297 a month',
   'Logo design $199',
 ];

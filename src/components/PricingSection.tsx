@@ -33,8 +33,8 @@ const PLANS: PricingPlan[] = [
     cta: 'Get started',
   },
   {
-    id: 'growth',
-    name: 'Growth',
+    id: 'showcase',
+    name: 'Showcase',
     prefix: 'from',
     basePrice: 700,
     forText: 'Brands that want to stand out from competitors.',
@@ -52,7 +52,7 @@ const PLANS: PricingPlan[] = [
     id: 'online-store',
     name: 'Online Store',
     prefix: 'from',
-    basePrice: 1500,
+    basePrice: 700,
     forText: 'Businesses selling products online.',
     features: [
       'Custom store design',

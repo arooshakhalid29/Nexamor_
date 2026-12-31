@@ -8,14 +8,15 @@ import GrowthProBand from '../components/GrowthProBand';
 import HowWeWorkSection from '../components/HowWeWorkSection';
 import ProcessSection from '../components/ProcessSection';
 import FounderNoteSection from '../components/FounderNoteSection';
+import BeyondWebsiteSection from '../components/BeyondWebsiteSection';
 import GoodToKnowSection from '../components/GoodToKnowSection';
 import FaqSection from '../components/FaqSection';
 import FinalCtaSection from '../components/FinalCtaSection';
 import { scrollToContactSection } from '../utils/scrollToContact';
 
-const HOME_TITLE = 'Web Design Australia 2027 | $500 Website in 48 Hours';
+const HOME_TITLE = '$500 Websites for Perth Small Businesses | Nexamor';
 const HOME_DESCRIPTION =
-  'A website that works as hard as you do. Professional 5-page websites for Australian small businesses, built in Australia with nothing outsourced. $500 flat, live in 48 hours.';
+  'Your digital partner in getting online. A$500 website live in 48 hours, plain-English agreements and every login handed to you at launch.';
 
 export default function Home() {
 
@@ -129,6 +130,7 @@ export default function Home() {
       <HowWeWorkSection onSeeHowItWorks={() => scrollToContact()} />
       <ProcessSection onBookCall={() => scrollToContact()} />
       <FounderNoteSection />
+      <BeyondWebsiteSection />
       <GoodToKnowSection />
       <FaqSection />
       <FinalCtaSection sectionBg="bg-bg" />
