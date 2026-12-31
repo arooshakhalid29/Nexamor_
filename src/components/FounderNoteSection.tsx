@@ -13,12 +13,14 @@ export default function FounderNoteSection() {
           <div className="grid grid-cols-1 items-center gap-10 sm:gap-12 lg:grid-cols-2 lg:gap-16">
             {/* Illustration on LEFT on desktop, TOP on mobile */}
             <div className="order-1 flex justify-center">
-              <img
-                src="/assets/aistudio/Gemini_Generated_Image_rp65ofrp65ofrp65__1__bdd71643.jpeg"
-                alt="Illustration of Danesh, founder of Nexamor"
-                referrerPolicy="no-referrer"
-                className="block w-full max-w-[480px] h-auto mix-blend-multiply"
-              />
+              <div className="illustration-card aspect-[4/3] w-full max-w-[480px]">
+                <img
+                  src="/assets/aistudio/Gemini_Generated_Image_rp65ofrp65ofrp65__1__bdd71643.jpeg"
+                  alt="Illustration of Danesh, founder of Nexamor"
+                  referrerPolicy="no-referrer"
+                  className="block h-full w-full object-contain"
+                />
+              </div>
             </div>
 
             {/* Text on RIGHT on desktop, BOTTOM on mobile */}

@@ -603,7 +603,7 @@ export default function Ai() {
                         textOnLeftDesktop ? 'lg:order-2' : 'lg:order-1'
                       }`}
                     >
-                      <div className="flex aspect-[4/3] w-full max-w-[460px] items-center justify-center">
+                      <div className="illustration-card aspect-[4/3] w-full max-w-[460px]">
                         <img
                           src={block.imageSrc}
                           alt={block.imageAlt}
@@ -612,7 +612,7 @@ export default function Ai() {
                           loading="lazy"
                           decoding="async"
                           referrerPolicy="no-referrer"
-                          className="block h-full w-full object-contain mix-blend-multiply"
+                          className="block h-full w-full object-contain"
                         />
                       </div>
                     </div>

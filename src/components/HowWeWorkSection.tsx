@@ -109,24 +109,28 @@ export default function HowWeWorkSection({ onSeeHowItWorks }: HowWeWorkSectionPr
           </div>
 
           <div className="order-1 flex justify-center lg:order-2">
-            <img
-              src="/assets/aistudio/Gemini_Generated_Image_36vdth36vdth36vd_28cf6d1a.jpeg"
-              alt="Two people talking over coffee about a business"
-              referrerPolicy="no-referrer"
-              className="block w-full max-w-[520px] h-auto mix-blend-multiply"
-            />
+            <div className="illustration-card aspect-[4/3] w-full max-w-[480px]">
+              <img
+                src="/assets/aistudio/Gemini_Generated_Image_36vdth36vdth36vd_28cf6d1a.jpeg"
+                alt="Two people talking over coffee about a business"
+                referrerPolicy="no-referrer"
+                className="block h-full w-full object-contain"
+              />
+            </div>
           </div>
         </div>
 
         {/* Row 2: Illustration on LEFT, Text on RIGHT (Illustration on top on mobile) */}
         <div className="grid grid-cols-1 items-center gap-10 sm:gap-12 lg:grid-cols-2 lg:gap-16">
           <div className="order-1 flex justify-center">
-            <img
-              src="/assets/aistudio/Gemini_Generated_Image_u6m96hu6m96hu6m9_4c0d25d6.jpeg"
-              alt="Three people planning a website on a whiteboard"
-              referrerPolicy="no-referrer"
-              className="block w-full max-w-[520px] h-auto mix-blend-multiply"
-            />
+            <div className="illustration-card aspect-[4/3] w-full max-w-[480px]">
+              <img
+                src="/assets/aistudio/Gemini_Generated_Image_u6m96hu6m96hu6m9_4c0d25d6.jpeg"
+                alt="Three people planning a website on a whiteboard"
+                referrerPolicy="no-referrer"
+                className="block h-full w-full object-contain"
+              />
+            </div>
           </div>
 
           <div className="order-2">
@@ -211,14 +215,16 @@ export default function HowWeWorkSection({ onSeeHowItWorks }: HowWeWorkSectionPr
           </div>
 
           <div className="order-1 flex justify-center lg:order-2">
-            <img
-              src="/assets/aistudio/Gemini_Generated_Image_iwwiw2iwwiw2iwwi_da6b6fde.jpeg"
-              alt="Map of Australia showing every state and territory"
-              width={1200}
-              height={896}
-              loading="lazy"
-              className="block w-full max-w-[480px] h-auto mix-blend-multiply"
-            />
+            <div className="illustration-card aspect-[4/3] w-full max-w-[480px]">
+              <img
+                src="/assets/aistudio/Gemini_Generated_Image_iwwiw2iwwiw2iwwi_da6b6fde.jpeg"
+                alt="Map of Australia showing every state and territory"
+                width={1200}
+                height={896}
+                loading="lazy"
+                className="block h-full w-full object-contain"
+              />
+            </div>
           </div>
         </div>
       </div>

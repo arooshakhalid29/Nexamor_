@@ -106,6 +106,26 @@
   margin-inline: auto;
 }
 
+.illustration-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 16px;
+  background-color: var(--surface);
+  padding: 16px;
+  border: 1px solid rgba(181, 121, 42, 0.25);
+  box-shadow: 0 6px 20px rgba(181, 121, 42, 0.14);
+}
+
+@media (min-width: 768px) {
+  .illustration-card {
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 35px rgba(181, 121, 42, 0.18);
+  }
+}
+
 /* Polished interactive touches */
 button.rounded-button:not([aria-expanded]),
 a.rounded-button {

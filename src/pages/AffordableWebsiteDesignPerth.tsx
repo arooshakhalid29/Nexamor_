@@ -466,7 +466,7 @@ export default function AffordableWebsiteDesignPerth() {
               </div>
 
               <div className="order-2 flex justify-center lg:order-2 lg:col-span-5 lg:justify-end">
-                <div className="flex aspect-[4/3] w-full max-w-[460px] items-center justify-center">
+                <div className="illustration-card aspect-[4/3] w-full max-w-[460px]">
                   <img
                     src="/assets/aistudio/Gemini_Generated_Image__22__dfae9234.jpeg"
                     alt="Illustration of a customer searching on a phone with a magnifying glass and unable to find a business online"
@@ -475,7 +475,7 @@ export default function AffordableWebsiteDesignPerth() {
                     loading="lazy"
                     decoding="async"
                     referrerPolicy="no-referrer"
-                    className="block h-full w-full object-contain mix-blend-multiply"
+                    className="block h-full w-full object-contain"
                   />
                 </div>
               </div>
@@ -494,7 +494,7 @@ export default function AffordableWebsiteDesignPerth() {
           <div className="section-container">
             <div className="grid grid-cols-1 items-center gap-10 sm:gap-12 lg:grid-cols-12 lg:gap-14">
               <div className="order-2 flex justify-center lg:order-1 lg:col-span-5 lg:justify-start">
-                <div className="flex aspect-[4/3] w-full max-w-[460px] items-center justify-center">
+                <div className="illustration-card aspect-[4/3] w-full max-w-[460px]">
                   <img
                     src="/assets/aistudio/Gemini_Generated_Image__23__5b3465b9.jpeg"
                     alt="Illustration of a website separating into blocks including a photo gallery, contact form, map pin, email, phone and search bar"
@@ -503,7 +503,7 @@ export default function AffordableWebsiteDesignPerth() {
                     loading="lazy"
                     decoding="async"
                     referrerPolicy="no-referrer"
-                    className="block h-full w-full object-contain mix-blend-multiply"
+                    className="block h-full w-full object-contain"
                   />
                 </div>
               </div>
@@ -577,7 +577,7 @@ export default function AffordableWebsiteDesignPerth() {
               </div>
 
               <div className="order-2 flex justify-center lg:order-2 lg:col-span-5 lg:justify-end">
-                <div className="flex aspect-[4/3] w-full max-w-[460px] items-center justify-center">
+                <div className="illustration-card aspect-[4/3] w-full max-w-[460px]">
                   <img
                     src="/assets/aistudio/Gemini_Generated_Image__24__010619af.jpeg"
                     alt="Illustration of two people seated at a table sketching a website layout next to a laptop"
@@ -586,7 +586,7 @@ export default function AffordableWebsiteDesignPerth() {
                     loading="lazy"
                     decoding="async"
                     referrerPolicy="no-referrer"
-                    className="block h-full w-full object-contain mix-blend-multiply"
+                    className="block h-full w-full object-contain"
                   />
                 </div>
               </div>
@@ -650,7 +650,7 @@ export default function AffordableWebsiteDesignPerth() {
           <div className="section-container">
             <div className="grid grid-cols-1 items-center gap-10 sm:gap-12 lg:grid-cols-12 lg:gap-14">
               <div className="order-2 flex justify-center lg:order-1 lg:col-span-5 lg:justify-start">
-                <div className="flex aspect-[4/3] w-full max-w-[460px] items-center justify-center">
+                <div className="illustration-card aspect-[4/3] w-full max-w-[460px]">
                   <img
                     src="/assets/aistudio/Gemini_Generated_Image__25__bb488576.jpeg"
                     alt="Illustration of hands handing over a key and folder to a business owner in front of a laptop"
@@ -659,7 +659,7 @@ export default function AffordableWebsiteDesignPerth() {
                     loading="lazy"
                     decoding="async"
                     referrerPolicy="no-referrer"
-                    className="block h-full w-full object-contain mix-blend-multiply"
+                    className="block h-full w-full object-contain"
                   />
                 </div>
               </div>
@@ -733,7 +733,7 @@ export default function AffordableWebsiteDesignPerth() {
               </div>
 
               <div className="order-2 flex justify-center lg:order-2 lg:col-span-5 lg:justify-end">
-                <div className="flex aspect-[4/3] w-full max-w-[460px] items-center justify-center">
+                <div className="illustration-card aspect-[4/3] w-full max-w-[460px]">
                   <img
                     src="/assets/aistudio/Gemini_Generated_Image__26__90b2115f.jpeg"
                     alt="Illustration of a row of Australian shopfronts including a café, salon, tradie van and local shop, each with a mobile website"
@@ -742,7 +742,7 @@ export default function AffordableWebsiteDesignPerth() {
                     loading="lazy"
                     decoding="async"
                     referrerPolicy="no-referrer"
-                    className="block h-full w-full object-contain mix-blend-multiply"
+                    className="block h-full w-full object-contain"
                   />
                 </div>
               </div>
@@ -847,7 +847,7 @@ export default function AffordableWebsiteDesignPerth() {
           <div className="section-container">
             <div className="grid grid-cols-1 items-center gap-10 sm:gap-12 lg:grid-cols-12 lg:gap-14">
               <div className="order-2 flex justify-center lg:order-1 lg:col-span-5 lg:justify-start">
-                <div className="flex aspect-[4/3] w-full max-w-[460px] items-center justify-center">
+                <div className="illustration-card aspect-[4/3] w-full max-w-[460px]">
                   <img
                     src="/assets/aistudio/Gemini_Generated_Image__21__8186bc86.jpeg"
                     alt="Illustration of a café owner holding a takeaway coffee beside a laptop and phone displaying her new website"
@@ -856,7 +856,7 @@ export default function AffordableWebsiteDesignPerth() {
                     loading="lazy"
                     decoding="async"
                     referrerPolicy="no-referrer"
-                    className="block h-full w-full object-contain mix-blend-multiply"
+                    className="block h-full w-full object-contain"
                   />
                 </div>
               </div>
